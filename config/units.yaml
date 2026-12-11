@@ -123,7 +123,7 @@ projects:
       - unit: analyzerouting-sync.timer
         scope: user
         label: Routing Sync Timer
-        note: "triggers fetch + commit + push every Monday at 06:00"
+        note: "triggers fetch + commit + push daily at 09:00 MT"
       - unit: analyzerouting-sync.service
         scope: user
         label: Routing Sync Service

@@ -141,7 +141,7 @@ Running on EC2 (i-02e64f5c34c5b1e76) — both versionpulse.service and versionpu
 
 | Unit | Type | Purpose |
 |---|---|---|
-| `analyzerouting-sync.timer` | Timer | triggers fetch + commit + push every Monday at 06:00 |
+| `analyzerouting-sync.timer` | Timer | triggers fetch + commit + push daily at 09:00 MT |
 | `analyzerouting-sync.service` | Service | fetches FedNow/RTP/ACH tables and pushes to GitHub (oneshot) — inactive (dead) is normal; runs only when triggered by timer; requires bradley-wilkes-2024 OpenVPN and 1Password desktop |
 
 ### month-end (`../month-end`)
