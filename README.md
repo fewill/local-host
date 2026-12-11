@@ -164,6 +164,8 @@ Running on EC2 (i-02e64f5c34c5b1e76) — both versionpulse.service and versionpu
 |---|---|---|
 | `nabc-demo-buildup.timer` | Timer | triggers buildup run 1x/day (07:13 local) |
 | `nabc-demo-buildup.service` | Service | RTNAUTO random-amount suite against opn-cust-demo pool-backed account (oneshot) — inactive (dead) is normal; runs only when triggered by timer. Temporary, remove after the NABC demo. |
+| `rfr-watch.timer` | Timer | triggers the RTP request-for-return watch hourly at :07; disables itself once every request is final (CASE-2026-1143) |
+| `rfr-watch.service` | Service | read-only GET /t on each recorded request (RFRWatch.py); on a status change drops rfr-status-*.json into ../opn-support (oneshot) — inactive (dead) is normal; runs only when triggered by timer |
 
 ### webhook (`../webhook`)
 
@@ -187,8 +189,8 @@ Running on EC2 (i-02e64f5c34c5b1e76) — both versionpulse.service and versionpu
 | Unit | Type | Purpose |
 |---|---|---|
 | `sec-file-xfer-queue.timer` | Timer | triggers sec-file-xfer-queue.service every 15 min — live since 2026-10-07 |
-| `sec-file-xfer-queue.service` | Service | sends each file dropped in ../sec-file-xfer/outbox/<service>/ (settled 60s) as its own MOVEit package using the service's queue defaults or a <file>.yml sidecar, moves it to sent/<service>/, and posts a Sent to ... line to #ops-support per file; month-end's weekly RTP funding report skips the wait (process-queue --file, run at drop time); failures stay queued, alert #ops-support once (daily reminder; the sent line marks recovery), open a support.opn.inc case (owner nabc) after 3 failed runs, and exit 1 (oneshot) — inactive (dead) is normal; runs only when triggered by timer |
-| `sec-file-xfer-check.service` | Service | on demand, no timer: xfer.py check-credentials in the queue's environment — SFT login, package rules, contact IDs, queue recipients, Slack read, support.opn.inc whoami; sends nothing; exit 1 if any check fails. Run: systemctl --user start sec-file-xfer-check.service (oneshot) — inactive (dead) is normal; runs only when started by hand |
+| `sec-file-xfer-queue.service` | Service | sends each file dropped in ../sec-file-xfer/outbox/<service>/ (settled 60s): month-end's NABC reports go to outbox/nabankco-sftp/ and are uploaded over SFTP by key (sft.nabankco.com:1022, host key pinned) to NABC's /ToNAB/Reports folder — SFTP only since 2026-10-23, no MOVEit package; files in outbox/nabankco/ (by hand) still go as MOVEit packages; moves each to sent/<service>/ and posts a Sent to ... line to #ops-support per file; month-end's weekly RTP funding report skips the wait (process-queue --file, run at drop time); failures stay queued, alert #ops-support once (daily reminder; the sent line marks recovery), open a support.opn.inc case (owner nabc) after 3 failed runs, and exit 1 (oneshot) — inactive (dead) is normal; runs only when triggered by timer |
+| `sec-file-xfer-check.service` | Service | on demand, no timer: xfer.py check-credentials in the queue's environment — SFT login, package rules, contact IDs, queue recipients, SFTP key login and Reports folder, Slack read, support.opn.inc whoami; sends nothing; exit 1 if any check fails. Run: systemctl --user start sec-file-xfer-check.service (oneshot) — inactive (dead) is normal; runs only when started by hand |
 
 ### local-host (`.`)
 

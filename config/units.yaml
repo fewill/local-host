@@ -180,6 +180,14 @@ projects:
         scope: user
         label: NABC Demo Buildup Service
         note: "RTNAUTO random-amount suite against opn-cust-demo pool-backed account (oneshot) — inactive (dead) is normal; runs only when triggered by timer. Temporary, remove after the NABC demo."
+      - unit: rfr-watch.timer
+        scope: user
+        label: RFR Watch Timer
+        note: "triggers the RTP request-for-return watch hourly at :07; disables itself once every request is final (CASE-2026-1143)"
+      - unit: rfr-watch.service
+        scope: user
+        label: RFR Watch Service
+        note: "read-only GET /t on each recorded request (RFRWatch.py); on a status change drops rfr-status-*.json into ../opn-support (oneshot) — inactive (dead) is normal; runs only when triggered by timer"
 
   - name: webhook
     repo: ../webhook
